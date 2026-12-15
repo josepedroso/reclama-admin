@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { server } from '../../mocks/server';
+import { proximaAtualizacaoDePendencias } from '../../mocks/pendencias';
 import { API_BASE_URL } from '../../config/api';
 import { FilaSinalizadosPage } from './FilaSinalizadosPage';
 import type { PaginaResponse } from '../../types/pagina';
@@ -55,6 +56,7 @@ describe('FilaSinalizadosPage', () => {
       http.get(`${API_BASE_URL}/api/moderacao/contestacoes`, () =>
         HttpResponse.json(paginaVazia())
       ),
+      http.get(`${API_BASE_URL}/api/moderacao/imagens`, () => HttpResponse.json(paginaVazia())),
       http.post(
         `${API_BASE_URL}/api/moderacao/sinalizados/55555555-5555-5555-5555-555555555555/resolver`,
         async ({ request }) => {
@@ -75,9 +77,12 @@ describe('FilaSinalizadosPage', () => {
     expect(await screen.findByText('Linguagem ofensiva detectada')).toBeInTheDocument();
 
     await usuario.click(screen.getByRole('button', { name: /^check Aprovar$/ }));
+    const pendenciasAtualizadas = proximaAtualizacaoDePendencias();
     await usuario.click(screen.getByRole('button', { name: 'Confirmar' }));
 
-    await waitFor(() => expect(resolvido).toBe(true));
+    await pendenciasAtualizadas;
+    expect(resolvido).toBe(true);
+    expect(await screen.findByText('Nenhum conteúdo sinalizado pendente.')).toBeInTheDocument();
   });
 
   it('mostra mensagem de erro quando a API falha', async () => {

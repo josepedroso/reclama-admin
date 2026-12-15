@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it } from 'vitest';
 import { server } from '../../mocks/server';
+import { proximaAtualizacaoDePendencias } from '../../mocks/pendencias';
 import { API_BASE_URL } from '../../config/api';
 import { FilaImagensPage } from './FilaImagensPage';
 import type { PaginaResponse } from '../../types/pagina';
@@ -90,9 +91,11 @@ describe('FilaImagensPage', () => {
     await screen.findByText('Buraco na avenida central');
 
     await usuario.click(screen.getByRole('button', { name: /^check Aprovar$/ }));
+    const pendenciasAtualizadas = proximaAtualizacaoDePendencias();
     await usuario.click(screen.getByRole('button', { name: 'Confirmar' }));
 
-    await waitFor(() => expect(resolvido).toBe(true));
+    await pendenciasAtualizadas;
+    expect(resolvido).toBe(true);
     expect(await screen.findByText('Nenhuma imagem pendente de aprovação.')).toBeInTheDocument();
   });
 
@@ -118,9 +121,10 @@ describe('FilaImagensPage', () => {
     expect(screen.getByRole('button', { name: 'Confirmar' })).toBeDisabled();
 
     await usuario.type(screen.getByLabelText('Motivo da reprovação'), 'Imagem imprópria');
+    const pendenciasAtualizadas = proximaAtualizacaoDePendencias();
     await usuario.click(screen.getByRole('button', { name: 'Confirmar' }));
 
-    await waitFor(() => expect(resolvido).toBe(true));
+    await pendenciasAtualizadas;
     expect(corpoRecebido).toEqual({ acao: 'REPROVAR', motivo: 'Imagem imprópria' });
   });
 

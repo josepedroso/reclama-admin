@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { http, HttpResponse } from 'msw';
@@ -83,6 +83,8 @@ describe('AnaliseContestacaoPage', () => {
     await usuario.click(screen.getByRole('button', { name: /Manter agregação/ }));
     await usuario.click(screen.getByRole('button', { name: 'Confirmar' }));
 
-    await waitFor(() => expect(screen.queryByText('Primeira contestação')).not.toBeInTheDocument());
+    // Espera a proxima carregar: o teste so termina quando o fluxo inteiro terminou.
+    expect(await screen.findByText('Segunda contestação')).toBeInTheDocument();
+    expect(screen.queryByText('Primeira contestação')).not.toBeInTheDocument();
   });
 });
