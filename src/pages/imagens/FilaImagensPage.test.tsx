@@ -21,7 +21,7 @@ function paginaComItem(): PaginaResponse<ImagensPendentesResponse> {
     conteudo: [
       {
         reclamacaoId: RECLAMACAO_ID,
-        titulo: 'Buraco na avenida central',
+        enderecoReferencia: 'Buraco na avenida central',
         descricao: 'Buraco grande perto do semáforo',
         imagens: [1, 2, 3].map((n) => ({
           id: `00000000-0000-0000-0000-00000000000${n}`,
@@ -69,7 +69,7 @@ describe('FilaImagensPage', () => {
     renderizar();
     expect(await screen.findByText('Buraco na avenida central')).toBeInTheDocument();
     expect(screen.getByText('Buraco grande perto do semáforo')).toBeInTheDocument();
-    expect(screen.getAllByRole('img', { name: /Imagem \d de/ })).toHaveLength(3);
+    expect(screen.getAllByRole('img', { name: /Imagem \d da reclamação/ })).toHaveLength(3);
   });
 
   it('aprova após confirmação', async () => {

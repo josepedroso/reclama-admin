@@ -146,16 +146,24 @@ export function AnaliseContestacaoPage() {
       <Row gutter={16}>
         <Col span={12}>
           <Card title="Texto original do autor" style={{ height: '100%' }}>
-            <Typography.Title level={5}>{registro.reclamacaoTitulo}</Typography.Title>
-            <Typography.Paragraph>{registro.reclamacaoDescricao}</Typography.Paragraph>
+            <Typography.Paragraph strong>{registro.reclamacaoDescricao}</Typography.Paragraph>
+            {registro.reclamacaoEnderecoReferencia && (
+              <Typography.Text type="secondary">
+                {registro.reclamacaoEnderecoReferencia}
+              </Typography.Text>
+            )}
           </Card>
         </Col>
         <Col span={12}>
           <Card title="Consolidada atual" style={{ height: '100%' }}>
-            {registro.consolidadaTitulo ? (
+            {registro.consolidadaId ? (
               <>
-                <Typography.Title level={5}>{registro.consolidadaTitulo}</Typography.Title>
-                <Typography.Paragraph>{registro.consolidadaDescricao}</Typography.Paragraph>
+                <Typography.Paragraph strong>{registro.consolidadaDescricao}</Typography.Paragraph>
+                {registro.consolidadaEnderecoReferencia && (
+                  <Typography.Text type="secondary">
+                    {registro.consolidadaEnderecoReferencia}
+                  </Typography.Text>
+                )}
               </>
             ) : (
               <Empty description="Sem consolidada associada." />

@@ -101,7 +101,6 @@ export function FilaImagensPage() {
           {dados.map((item) => (
             <Card
               key={item.reclamacaoId}
-              title={item.titulo}
               actions={[
                 <Button
                   key="aprovar"
@@ -121,14 +120,19 @@ export function FilaImagensPage() {
                 </Button>,
               ]}
             >
-              <Typography.Paragraph>{item.descricao}</Typography.Paragraph>
+              <Typography.Paragraph strong>{item.descricao}</Typography.Paragraph>
+              {item.enderecoReferencia && (
+                <Typography.Paragraph type="secondary">
+                  {item.enderecoReferencia}
+                </Typography.Paragraph>
+              )}
               <Image.PreviewGroup>
                 <Space wrap>
                   {item.imagens.map((img, i) => (
                     <Image
                       key={img.id}
                       src={img.urlMiniatura}
-                      alt={`Imagem ${i + 1} de ${item.titulo}`}
+                      alt={`Imagem ${i + 1} da reclamação`}
                       width={120}
                       height={120}
                       style={{ objectFit: 'cover' }}

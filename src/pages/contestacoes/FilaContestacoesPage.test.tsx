@@ -22,10 +22,10 @@ function paginaComItens(): PaginaResponse<ContestacaoFilaResponse> {
         justificativa: 'Minha reclamação não é sobre o mesmo problema.',
         status: 'PENDENTE',
         criadoEm: '2026-08-01T10:00:00Z',
-        reclamacaoTitulo: 'Buraco na rua X',
+        reclamacaoEnderecoReferencia: 'Buraco na rua X',
         reclamacaoDescricao: 'Descrição original',
         consolidadaId: '44444444-4444-4444-4444-444444444444',
-        consolidadaTitulo: 'Buracos na via principal',
+        consolidadaEnderecoReferencia: 'Buracos na via principal',
         consolidadaDescricao: 'Descrição consolidada',
         similaridade: 0.92,
         thresholdUsado: 0.9,
@@ -66,8 +66,8 @@ describe('FilaContestacoesPage', () => {
       </MemoryRouter>
     );
 
-    expect(await screen.findByText('Buraco na rua X')).toBeInTheDocument();
-    expect(screen.getByText('Buracos na via principal')).toBeInTheDocument();
+    expect(await screen.findByText('Descrição original')).toBeInTheDocument();
+    expect(screen.getByText('Descrição consolidada')).toBeInTheDocument();
   });
 
   it('mostra mensagem de erro quando a API falha', async () => {

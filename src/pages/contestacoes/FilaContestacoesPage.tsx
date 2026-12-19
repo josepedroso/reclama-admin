@@ -64,11 +64,13 @@ export function FilaContestacoesPage() {
           columns={[
             {
               title: 'Reclamação contestada',
-              dataIndex: 'reclamacaoTitulo',
+              dataIndex: 'reclamacaoDescricao',
+              ellipsis: true,
             },
             {
               title: 'Consolidada atual',
-              dataIndex: 'consolidadaTitulo',
+              dataIndex: 'consolidadaDescricao',
+              ellipsis: true,
               render: (v: string | null) => v ?? '—',
             },
             {
