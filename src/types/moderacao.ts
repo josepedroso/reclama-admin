@@ -9,10 +9,10 @@ export interface ContestacaoFilaResponse {
   justificativa: string;
   status: StatusContestacao;
   criadoEm: string;
-  reclamacaoTitulo: string;
+  reclamacaoEnderecoReferencia: string | null;
   reclamacaoDescricao: string;
   consolidadaId: string | null;
-  consolidadaTitulo: string | null;
+  consolidadaEnderecoReferencia: string | null;
   consolidadaDescricao: string | null;
   similaridade: number | null;
   thresholdUsado: number | null;
@@ -46,7 +46,7 @@ export interface ImagemModeracaoResponse {
 
 export interface ImagensPendentesResponse {
   reclamacaoId: string;
-  titulo: string;
+  enderecoReferencia: string | null;
   descricao: string;
   imagens: ImagemModeracaoResponse[];
 }
